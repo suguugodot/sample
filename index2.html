@@ -1,0 +1,515 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food & Health — 食と健康のヒント</title>
+  <meta name="description" content="簡単で続けやすい食事と運動のヒント、レシピ、短時間ワークアウトを紹介するサイト" />
+
+  <!-- Google Font (可変) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbfcfe;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#10b981; /* 緑 */
+      --accent-2:#06b6d4; /* 青 */
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #f7fafc 0%, #eef4f7 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    /* Container */
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:white;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 6px 18px rgba(16,185,129,0.18);
+    }
+    h1.site-title{font-size:18px;margin:0}
+    p.site-tag{margin:0;font-size:13px;color:var(--muted)}
+
+    nav{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      border:0;
+      background:transparent;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow:0 6px 18px rgba(6,182,212,0.12);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:stretch;
+      margin-bottom:28px;
+    }
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; padding-bottom:12px}
+      .hero-right{order:-1}
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 8px 28px rgba(15,23,42,0.06);
+    }
+    .hero-left h2{margin-top:0;margin-bottom:8px}
+    .hero-left p{color:var(--muted); margin-top:0}
+
+    /* Quick features */
+    .features{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .feature{
+      flex:1 1 180px;
+      background:linear-gradient(180deg, rgba(6,182,212,0.06), rgba(16,185,129,0.03));
+      padding:12px;
+      border-radius:10px;
+      font-weight:600;
+      color:#044b4f;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    /* Recipe & Tips Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    @media (max-width:1100px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:700px){ .grid{grid-template-columns:1fr} }
+
+    .card.recipe{
+      padding:14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .thumb{
+      width:96px; height:72px; border-radius:10px;
+      background:linear-gradient(135deg,#fff,#f3f7f8);
+      display:block; flex-shrink:0;
+      box-shadow: inset 0 -12px 28px rgba(0,0,0,0.03);
+    }
+    .recipe-title{margin:0;font-size:16px}
+    .meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* CTA / Subscribe */
+    .subscribe{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:12px;
+    }
+    .subscribe input[type="email"]{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #e6eef2;
+      min-width:0;
+      flex:1;
+      font-size:14px;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:28px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    /* small utilities */
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(16,185,129,0.08);color:var(--accent);font-weight:600;font-size:13px}
+    a.link{color:var(--accent-2); text-decoration:none; font-weight:600}
+
+    /* Accessibility focus */
+    :focus{outline:3px solid rgba(6,182,212,0.18); outline-offset:3px; border-radius:8px}
+
+    /* Micro animations */
+    .card.recipe:hover{transform:translateY(-4px); transition:transform .18s ease}
+    .feature, .btn.primary{transition:transform .12s ease, box-shadow .12s ease}
+    .feature:hover{transform:translateY(-4px)}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <a href="#" class="brand" aria-label="Food and Health home">
+        <div class="logo" aria-hidden="true">FH</div>
+        <div>
+          <h1 class="site-title">Food & Health</h1>
+          <p class="site-tag">毎日の食事と短時間ワークアウトで健康に</p>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle light/dark">🌙</button>
+        <a class="btn" href="#recipes">レシピ</a>
+        <a class="btn" href="#workouts">運動</a>
+        <button class="btn primary" id="subscribeOpen">ニュースレター</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card hero-left" role="region" aria-labelledby="hero-title">
+        <span class="tag">簡単・栄養</span>
+        <h2 id="hero-title">忙しくても続けられる食事と運動</h2>
+        <p>短時間でできるレシピ、栄養ポイント、5〜20分で終わるワークアウトをまとめました。まずは1つ — 小さな習慣を始めましょう。</p>
+
+        <div class="features" aria-hidden="false">
+          <div class="feature">🍳 タンパク質を毎食に</div>
+          <div class="feature">🥗 野菜を先に食べる</div>
+          <div class="feature">🚶 毎日10分の歩行</div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+          <button class="btn primary" onclick="document.getElementById('recipes').scrollIntoView({behavior:'smooth'})">今すぐレシピを見る</button>
+          <button class="btn" onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})">ワークアウト</button>
+        </div>
+      </div>
+
+      <aside class="card hero-right" style="display:flex;flex-direction:column;gap:12px" aria-labelledby="tips-title">
+        <h3 id="tips-title" style="margin:0">今日のワンポイント</h3>
+        <p style="color:var(--muted); margin:0">朝食でヨーグルト＋ナッツを取り入れると、満腹が続きやすく間食を抑えられます。</p>
+
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <div style="flex:1; padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(16,185,129,0.06), rgba(6,182,212,0.02));">
+            <strong>3分ワークアウト</strong>
+            <div style="color:var(--muted); font-size:13px; margin-top:6px;">スクワット10回 → プランク30秒 → 休憩</div>
+          </div>
+          <div style="width:120px; display:flex; flex-direction:column; gap:8px;">
+            <div style="background:#fff; padding:10px; border-radius:10px; text-align:center; box-shadow:0 6px 14px rgba(2,6,23,0.04);">
+              <div style="font-weight:700">15</div>
+              <div style="font-size:12px;color:var(--muted)">分でできる</div>
+            </div>
+            <div style="background:#fff; padding:8px; border-radius:10px; text-align:center; box-shadow:0 6px 14px rgba(2,6,23,0.04);">
+              <div style="font-weight:700">簡単</div>
+              <div style="font-size:12px;color:var(--muted)">レシピ多数</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; display:flex; gap:8px;">
+          <a class="link" href="#" aria-label="More tips">もっと見る →</a>
+          <span style="flex:1"></span>
+          <button class="btn" id="saveTipBtn" title="今日のヒントを保存">⭐ 保存</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- RECIPES -->
+    <section id="recipes" aria-labelledby="recipes-title">
+      <h2 id="recipes-title">人気のレシピ</h2>
+      <p style="color:var(--muted); margin-top:6px">手早く作れる栄養バランス重視のレシピ集</p>
+
+      <div class="grid" style="margin-top:12px;">
+        <!-- Recipe 1 -->
+        <article class="card recipe" aria-labelledby="r1">
+          <div class="thumb" role="img" aria-label="鶏のグリルとサラダの写真" style="background-image: linear-gradient(135deg,#ffefba,#ffffff);"></div>
+          <div>
+            <h3 class="recipe-title" id="r1">鶏むね肉のハーブグリル</h3>
+            <div class="meta">たんぱく質たっぷり・調理10分</div>
+            <p style="color:var(--muted); margin-top:8px; font-size:14px;">鶏むねを薄く切り、オリーブオイルとハーブで焼くだけ。玄米と野菜を合わせてボリューム満点。</p>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="showModal('chicken')">レシピを見る</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recipe 2 -->
+        <article class="card recipe" aria-labelledby="r2">
+          <div class="thumb" role="img" aria-label="豆腐サラダの写真" style="background-image: linear-gradient(135deg,#e0f7fa,#ffffff);"></div>
+          <div>
+            <h3 class="recipe-title" id="r2">ヘルシー豆腐サラダ</h3>
+            <div class="meta">低カロリー・食物繊維◎</div>
+            <p style="color:var(--muted); margin-top:8px; font-size:14px;">絹ごし豆腐・トマト・きゅうり・ごまドレッシングで満足感アップ。</p>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="showModal('tofu')">レシピを見る</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recipe 3 -->
+        <article class="card recipe" aria-labelledby="r3">
+          <div class="thumb" role="img" aria-label="オートミールボウルの写真" style="background-image: linear-gradient(135deg,#fff1f0,#ffffff);"></div>
+          <div>
+            <h3 class="recipe-title" id="r3">オートミール朝食ボウル</h3>
+            <div class="meta">食物繊維で朝から元気</div>
+            <p style="color:var(--muted); margin-top:8px; font-size:14px;">オートミールにヨーグルト・ナッツ・フルーツをのせるだけ。腹持ち良し。</p>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="showModal('oatmeal')">レシピを見る</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORKOUTS -->
+    <section id="workouts" aria-labelledby="workouts-title" style="margin-top:22px;">
+      <h2 id="workouts-title">短時間ワークアウト</h2>
+      <p style="color:var(--muted); margin-top:6px">器具不要で家でもできる運動</p>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="card" role="article">
+          <h3>5分の朝ルーティン</h3>
+          <p style="color:var(--muted)">ジャンピングジャック 30秒 → スクワット 30秒 ×2 → 腕立て 30秒</p>
+        </div>
+
+        <div class="card" role="article">
+          <h3>体幹強化（3種）</h3>
+          <p style="color:var(--muted)">プランク 30秒 ×2 → サイドプランク 20秒ずつ → バードドッグ 10回</p>
+        </div>
+
+        <div class="card" role="article">
+          <h3>立ち仕事向けストレッチ</h3>
+          <p style="color:var(--muted)">腰回し・太もも伸ばし・ふくらはぎのマッサージ（各30秒）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe CTA -->
+    <section aria-labelledby="subscribe-title" style="margin-top:20px;">
+      <h3 id="subscribe-title">ニュースレターに登録</h3>
+      <p style="color:var(--muted); margin-top:6px">週1回の簡単ヒントとレシピをお届けします（テキストのみ）。</p>
+      <div class="subscribe card" role="form" aria-label="Subscribe form">
+        <input type="email" id="emailInput" placeholder="メールアドレスを入力" aria-label="メールアドレス" />
+        <button class="btn primary" id="subscribeBtn">登録する</button>
+      </div>
+      <p id="subscribeMsg" style="color:var(--muted); margin-top:8px; font-size:13px"></p>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Food & Health</div>
+      <div>作成者: <strong>あなたの名前</strong> ・ <a class="link" href="#">利用規約</a></div>
+    </footer>
+  </div>
+
+  <!-- Simple modal for recipes -->
+  <div id="modal" role="dialog" aria-modal="true" aria-hidden="true" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:60;">
+    <div style="position:absolute; inset:0; background:rgba(2,6,23,0.5);" onclick="closeModal()" aria-hidden="true"></div>
+    <div role="document" style="background:white; padding:18px; border-radius:12px; max-width:720px; width:92%; box-shadow:0 18px 48px rgba(2,6,23,0.18); position:relative;">
+      <button aria-label="閉じる" onclick="closeModal()" style="position:absolute; right:12px; top:12px; border:0; background:transparent; font-size:18px; cursor:pointer">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Basic interactivity: modal, subscription (localStorage), theme toggle, save tip
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Modal content store (simple)
+    const recipes = {
+      chicken: {
+        title: "鶏むね肉のハーブグリル",
+        body: `<p><strong>調理時間:</strong> 約15分</p>
+               <p><strong>材料:</strong> 鶏むね肉 1枚、オリーブオイル 小さじ2、塩・胡椒、乾燥ハーブ（ローズマリーやタイム）</p>
+               <ol>
+                 <li>鶏むねをそぎ切りにし、塩胡椒とハーブで下味をつける。</li>
+                 <li>フライパンで中火で両面を焼く（4分ずつが目安）。</li>
+                 <li>サラダと玄米を添えて完成。レモンを絞ると風味アップ。</li>
+               </ol>`
+      },
+      tofu: {
+        title: "ヘルシー豆腐サラダ",
+        body: `<p><strong>材料:</strong> 絹ごし豆腐 1/2丁、トマト、きゅうり、少量のオリーブオイル、醤油、すりごま</p>
+               <ol>
+                 <li>豆腐は水を切って適当な大きさに。</li>
+                 <li>野菜を切り、豆腐と混ぜる。ごまドレッシングで和える。</li>
+               </ol>`
+      },
+      oatmeal: {
+        title: "オートミール朝食ボウル",
+        body: `<p><strong>材料:</strong> オートミール 40g、ヨーグルト 100g、ナッツ・ベリー適量</p>
+               <ol>
+                 <li>オートミールに温めたミルクをかけて少しふやかす。</li>
+                 <li>ヨーグルトと混ぜ、ナッツとフルーツをトッピング。</li>
+               </ol>`
+      }
+    };
+
+    function showModal(key){
+      const data = recipes[key];
+      if(!data) return;
+      const mc = document.getElementById('modalContent');
+      mc.innerHTML = `<h2>${escapeHtml(data.title)}</h2>${data.body}`;
+      const modal = document.getElementById('modal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+      // focus management
+      modal.querySelector('[aria-label="閉じる"]').focus();
+    }
+    function closeModal(){
+      const modal = document.getElementById('modal');
+      modal.style.display='none';
+      modal.setAttribute('aria-hidden','true');
+    }
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // Subscribe: simple email validation + localStorage
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const emailInput = document.getElementById('emailInput');
+    const subscribeMsg = document.getElementById('subscribeMsg');
+
+    subscribeBtn.addEventListener('click', function(){
+      const email = emailInput.value.trim();
+      if(!validateEmail(email)){
+        subscribeMsg.textContent = '有効なメールアドレスを入力してください。';
+        subscribeMsg.style.color = 'crimson';
+        return;
+      }
+      // store
+      try{
+        const list = JSON.parse(localStorage.getItem('fh_subscribers') || '[]');
+        if(list.includes(email)){
+          subscribeMsg.textContent = 'このメールアドレスはすでに登録済みです。';
+          subscribeMsg.style.color = '#6b7280';
+          return;
+        }
+        list.push(email);
+        localStorage.setItem('fh_subscribers', JSON.stringify(list));
+        subscribeMsg.textContent = '登録ありがとうございます！週1回のヒントをお送りします（デモ）。';
+        subscribeMsg.style.color = 'green';
+        emailInput.value = '';
+      } catch(e){
+        subscribeMsg.textContent = 'エラーが発生しました。後でもう一度お試しください。';
+        subscribeMsg.style.color = 'crimson';
+      }
+    });
+
+    function validateEmail(email){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Theme toggle (light/dark), stores preference
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('fh_theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    function applyTheme(t){
+      if(t === 'dark'){
+        root.style.setProperty('--bg','#071024');
+        root.style.setProperty('--card','#061222');
+        root.style.setProperty('--muted','#9aa6b2');
+        root.style.setProperty('--accent','#34d399');
+        root.style.setProperty('--accent-2','#60a5fa');
+        document.body.style.background = 'linear-gradient(180deg,#021426,#0b2740)';
+        root.setAttribute('data-theme','dark');
+        themeToggle.textContent = '☀️';
+        themeToggle.setAttribute('aria-pressed','true');
+      }else{
+        root.style.removeProperty('--bg');
+        root.style.removeProperty('--card');
+        root.style.removeProperty('--muted');
+        root.style.removeProperty('--accent');
+        root.style.removeProperty('--accent-2');
+        document.body.style.background = 'linear-gradient(180deg, #f7fafc 0%, #eef4f7 100%)';
+        root.setAttribute('data-theme','light');
+        themeToggle.textContent = '🌙';
+        themeToggle.setAttribute('aria-pressed','false');
+      }
+      localStorage.setItem('fh_theme', t);
+    }
+
+    // Save tip action
+    document.getElementById('saveTipBtn').addEventListener('click', function(){
+      const tip = "朝食にヨーグルト+ナッツ";
+      try{
+        const saved = JSON.parse(localStorage.getItem('fh_saved') || '[]');
+        if(!saved.includes(tip)){
+          saved.push(tip);
+          localStorage.setItem('fh_saved', JSON.stringify(saved));
+          alert('ヒントを保存しました！マイヒントから確認できます（デモ）。');
+        } else {
+          alert('このヒントはすでに保存済みです。');
+        }
+      }catch(e){
+        alert('保存に失敗しました。');
+      }
+    });
+
+    // Shortcut: open subscribe modal or focus
+    document.getElementById('subscribeOpen').addEventListener('click', function(){
+      emailInput.focus();
+      window.scrollTo({top:document.getElementById('subscribe-title').offsetTop - 20, behavior:'smooth'});
+    });
+
+    // Accessibility: close modal on Esc
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
